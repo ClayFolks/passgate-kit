@@ -35,7 +35,7 @@ Reusable password and PIN protection for React Native apps (iOS, Android, React 
 
 ## Free preview and Pro
 
-The live Studio lets you preview every style and level. The free preview exports the Glass and PIN Pad styles with Levels 1 and 2. **PassGate Kit Pro ($4.99)** unlocks the Terminal, Corporate, and Curtain styles, Levels 3 and 4, and full code export. The [$29.99 ClayFolks All-Access Pass](https://payhip.com/b/DQT94) unlocks Pro in every ClayFolks app with one key. Enter your license key with the **Unlock Pro** button in the Studio.
+The live Studio lets you preview every style and level. The free preview exports the Glass and PIN Pad styles with Levels 1 and 2. **[PassGate Kit Pro ($4.99)](https://payhip.com/b/d7eV0)** unlocks the Terminal, Corporate, and Curtain styles, Levels 3 and 4, and full code export. The [$29.99 ClayFolks All-Access Pass](https://payhip.com/b/DQT94) unlocks Pro in every ClayFolks app with one key. Enter your license key with the **Unlock Pro** button in the Studio.
 
 ## React Native usage
 
