@@ -1,0 +1,14 @@
+{
+  "name": "passgate-kit",
+  "version": "1.0.0",
+  "description": "Reusable password and PIN protection component for React Native and the web, with 5 visual styles and 4 security levels.",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://clayfolks.github.io/passgate-kit/",
+  "repository": { "type": "git", "url": "https://github.com/ClayFolks/passgate-kit.git" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "python3 -m http.server 8080 --directory web",
+    "test": "node --test \"tests/**/*.test.mjs\""
+  }
+}

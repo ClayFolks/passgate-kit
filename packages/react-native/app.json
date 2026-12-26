@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "PassGate Kit",
+    "slug": "passgate-kit",
+    "version": "1.0.0",
+    "description": "Reusable password and PIN gate component for React Native, React Native Web, and the web, with 5 visual styles and 4 security levels. Made by Farbod Yekta.",
+    "orientation": "portrait",
+    "platforms": ["ios", "android", "web"],
+    "userInterfaceStyle": "automatic"
+  }
+}
