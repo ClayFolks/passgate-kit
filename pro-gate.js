@@ -11,7 +11,7 @@
  *   <script>
  *     var pro = ClayFolksPro.init({
  *       app: 'soundscape-mixer',              // slug or 3-letter code
- *       buySingleUrl: 'https://payhip.com/SteadyPagesStudio', // $4.99 PassGate Kit Pro license
+ *       buySingleUrl: 'https://payhip.com/b/d7eV0', // $4.99 PassGate Kit Pro license
  *       buyAllUrl: 'https://payhip.com/b/YYYY',   // $29.99 All-Access Pass
  *       mount: '#pro-slot',                   // optional element for the status badge + Unlock Pro button
  *       freeLabel: 'Free Tier · ~25% features',
@@ -178,7 +178,7 @@
     var doc = document;
     injectCss(doc);
     var freeLabel = opts.freeLabel || 'Free Tier · ~25% features';
-    var BUY_SINGLE_URL = 'https://payhip.com/SteadyPagesStudio'; // placeholder until the $4.99 Payhip listing is published
+    var BUY_SINGLE_URL = 'https://payhip.com/b/d7eV0'; // $4.99 PassGate Kit Pro license
     var buySingle = opts.buySingleUrl || opts.buyAppUrl || BUY_SINGLE_URL;
     var buyAll = opts.buyAllUrl || 'https://payhip.com/b/DQT94';
     var lastFocus = null;
@@ -385,7 +385,7 @@
     "slug": "passgate-kit",
     "code": "PGK",
     "appName": "PassGate Kit",
-    "buySingleUrl": "https://payhip.com/SteadyPagesStudio",
+    "buySingleUrl": "https://payhip.com/b/d7eV0",
     "buyAllUrl": "https://payhip.com/b/DQT94"
 };
   root.ClayFolksProConfig = CONFIG;
