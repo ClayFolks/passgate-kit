@@ -1,0 +1,183 @@
+{
+  "version": "1.0.0",
+  "styles": [
+    {
+      "id": "glass",
+      "name": "Glassmorphic Modal",
+      "tier": "free",
+      "description": "Frosted translucent card over a soft gradient blur, with a gradient unlock button."
+    },
+    {
+      "id": "pinpad",
+      "name": "Minimal Numeric PIN Pad",
+      "tier": "free",
+      "description": "Clean light PIN pad with dot indicators, keyboard support, and auto-submit."
+    },
+    {
+      "id": "terminal",
+      "name": "Cyber / Terminal Vault",
+      "tier": "pro",
+      "description": "Green-on-black terminal window with scanlines, ASCII banner, and a shell prompt."
+    },
+    {
+      "id": "corporate",
+      "name": "Corporate / Enterprise SSO-Style Gate",
+      "tier": "pro",
+      "description": "Crisp white sign-in card with brand header, labeled field, and enterprise blue accents."
+    },
+    {
+      "id": "curtain",
+      "name": "Frosted Full-Screen Blur Curtain",
+      "tier": "pro",
+      "description": "Full-viewport frosted curtain that blurs the whole page until the visitor unlocks."
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "name": "Basic Passcode / PIN Gate",
+      "tier": "free",
+      "description": "Compares the entry with a configured passcode in constant time. Good for casual privacy screens."
+    },
+    {
+      "id": 2,
+      "name": "Salted SHA-256 / PBKDF2 Hash Gate",
+      "tier": "free",
+      "description": "Stores only a salted PBKDF2-HMAC-SHA-256 (or salted SHA-256) hash, with attempt throttling and an escalating cooldown."
+    },
+    {
+      "id": 3,
+      "name": "Multi-Tier Role / License Key Gate",
+      "tier": "pro",
+      "description": "Separate hashed keys per role (viewer, editor, admin), an HMAC-signed expiring session token, and a WebAuthn / biometric hook."
+    },
+    {
+      "id": 4,
+      "name": "Zero-Knowledge AES-256-GCM Encrypted Content Vault",
+      "tier": "pro",
+      "description": "The protected content is real AES-256-GCM ciphertext. The password derives the key with PBKDF2 in the browser; a wrong password fails authentication and reveals nothing."
+    }
+  ],
+  "demoSecrets": {
+    "level1": "open-sesame",
+    "level1Pin": "2468",
+    "level2": "correct horse",
+    "level3": {
+      "viewer": "VIEW-2026",
+      "editor": "EDIT-2026",
+      "admin": "ADMIN-2026"
+    },
+    "level4": "vault-pass"
+  },
+  "policies": [
+    {
+      "id": "portfolio-glass",
+      "name": "Portfolio preview (glass, Level 1)",
+      "style": "glass",
+      "level": 1,
+      "title": "Private portfolio",
+      "subtitle": "Enter the passcode to view this project.",
+      "passcode": "open-sesame",
+      "hint": "open-sesame"
+    },
+    {
+      "id": "family-pin",
+      "name": "Family PIN screen (PIN pad, Level 1)",
+      "style": "pinpad",
+      "level": 1,
+      "title": "Enter PIN",
+      "subtitle": "Use the keypad or your keyboard.",
+      "pinLength": 4,
+      "passcode": "2468",
+      "hint": "2468"
+    },
+    {
+      "id": "members-hash",
+      "name": "Members area (glass, Level 2)",
+      "style": "glass",
+      "level": 2,
+      "title": "Members area",
+      "subtitle": "Your password is checked against a salted PBKDF2 hash.",
+      "credential": {
+        "algorithm": "pbkdf2",
+        "salt": "70617373676174652d6c6576656c32",
+        "iterations": 120000,
+        "hash": "dffc085bccee04bdb5ad0f76f9650d4dd5fdcb6cfd3300be54a25e3125f60160"
+      },
+      "maxAttempts": 5,
+      "cooldownSeconds": 10,
+      "hint": "correct horse"
+    },
+    {
+      "id": "team-roles",
+      "name": "Team workspace (corporate, Level 3)",
+      "style": "corporate",
+      "level": 3,
+      "title": "Sign in to the team workspace",
+      "subtitle": "Use your role license key.",
+      "brand": "Northwind Workspace",
+      "sessionMinutes": 30,
+      "roles": [
+        {
+          "role": "viewer",
+          "credential": {
+            "algorithm": "pbkdf2",
+            "salt": "70617373676174652d726f6c652d76",
+            "iterations": 120000,
+            "hash": "c5d00a630de9b676f441c663daba3a4e64ed808c23f72b84b9dd8aa644d6fe53"
+          }
+        },
+        {
+          "role": "editor",
+          "credential": {
+            "algorithm": "pbkdf2",
+            "salt": "70617373676174652d726f6c652d65",
+            "iterations": 120000,
+            "hash": "29657c97d254096627257e7ac83b8f28270ceb1f83551def8c3accc6023f89b0"
+          }
+        },
+        {
+          "role": "admin",
+          "credential": {
+            "algorithm": "pbkdf2",
+            "salt": "70617373676174652d726f6c652d61",
+            "iterations": 120000,
+            "hash": "1ca413148c84c13e95a64508caf8fb9a22a5206e976bbf8d11842b5dc894884a"
+          }
+        }
+      ],
+      "hint": "VIEW-2026 / EDIT-2026 / ADMIN-2026"
+    },
+    {
+      "id": "secret-vault",
+      "name": "Encrypted notes vault (curtain, Level 4)",
+      "style": "curtain",
+      "level": 4,
+      "title": "Encrypted vault",
+      "subtitle": "The content stays encrypted until your password decrypts it.",
+      "vault": {
+        "v": 1,
+        "alg": "AES-256-GCM",
+        "kdf": "PBKDF2-SHA256",
+        "iterations": 150000,
+        "salt": "9XET5wlNSazL7uRKtorvrQ==",
+        "iv": "AflWE7Icsw1NUPd+",
+        "aad": "passgate-kit-v1",
+        "ciphertext": "yDtJnzGEQbRJ1p9k2tl2rxv+bX8OZhatBl3B3SNc3Z2hnhlht6YvHxPhGg1HFocSgcwtrQMLb5jPAsipJ3N9N3Qzt/E8wtqiSHsx77RLU3NnmpqFNrsxCn8rLaOLpZRW3iX/mcPQ2ZrnQo9KyE2LZtbYIhsJvUxI0jUacn5r7KY7m3+L0vNVeB7HT5E9gEV+INRvo6jlRxCXsFM1bwsI82tAWPnJkCF/uunZnZpdB4l+8rEn1IQC"
+      },
+      "maxAttempts": 5,
+      "cooldownSeconds": 10,
+      "hint": "vault-pass"
+    }
+  ],
+  "throttleDefaults": {
+    "maxAttempts": 5,
+    "cooldownSeconds": 30,
+    "backoff": "exponential"
+  },
+  "sessionDefaults": {
+    "algorithm": "HMAC-SHA-256",
+    "sessionMinutes": 30,
+    "persist": "session"
+  }
+}

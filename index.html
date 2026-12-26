@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Made by Farbod Yekta. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PassGate Kit Studio · Password protection for React Native and Web</title>
+  <meta name="description" content="Live studio for PassGate Kit: preview 5 password-gate styles and 4 security levels, then export React Native, web, and JSON policy code.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="passgate.css">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="40" height="40">
+      <div>
+        <h1>PassGate Kit <span class="ver">Studio</span></h1>
+        <p>Password &amp; PIN protection for React Native, React Native Web, and plain websites.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div id="pro-slot"></div>
+      <a class="ghost" href="https://github.com/ClayFolks/passgate-kit" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls" aria-labelledby="cfg-h">
+      <h2 id="cfg-h">Configure</h2>
+
+      <fieldset>
+        <legend>Visual style</legend>
+        <div class="choices" id="style-choices" role="radiogroup" aria-label="Visual style"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Security level</legend>
+        <div class="choices" id="level-choices" role="radiogroup" aria-label="Security level"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Text</legend>
+        <label>Title <input id="f-title" type="text" maxlength="60"></label>
+        <label>Subtitle <input id="f-subtitle" type="text" maxlength="120"></label>
+        <label class="inline"><input id="f-hint" type="checkbox" checked> Show demo hint inside the gate</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Sample policies</legend>
+        <select id="policy-select" aria-label="Sample policy"></select>
+      </fieldset>
+
+      <button type="button" class="primary" id="reset-btn">Reset preview</button>
+    </section>
+
+    <section class="panel preview" aria-labelledby="prev-h">
+      <div class="preview-head">
+        <h2 id="prev-h">Live preview</h2>
+        <div class="seg" role="group" aria-label="Preview size">
+          <button type="button" data-size="desktop" class="on">Desktop</button>
+          <button type="button" data-size="phone">Phone</button>
+        </div>
+      </div>
+      <p class="status" id="preview-status" role="status" aria-live="polite">Try the gate. Demo secrets are shown as hints.</p>
+      <div class="device" id="device" data-size="desktop">
+        <div class="device-screen">
+          <div class="fake-page" aria-hidden="true">
+            <div class="fake-nav"><span></span><span></span><span></span></div>
+            <div class="fake-hero"></div>
+            <div class="fake-row"><i></i><i></i><i></i></div>
+            <div class="fake-lines"><b></b><b></b><b></b></div>
+          </div>
+          <div id="gate-host" class="gate-host"></div>
+        </div>
+      </div>
+      <div id="result" class="result" hidden></div>
+    </section>
+
+    <section class="panel export" aria-labelledby="exp-h">
+      <h2 id="exp-h">Integration code</h2>
+      <div class="tabs" role="tablist" aria-label="Export format">
+        <button type="button" role="tab" data-tab="rn" class="on" aria-selected="true">React Native</button>
+        <button type="button" role="tab" data-tab="web" aria-selected="false">Web</button>
+        <button type="button" role="tab" data-tab="json" aria-selected="false">JSON policy</button>
+      </div>
+      <div class="code-wrap" id="code-wrap">
+        <pre id="code" tabindex="0"><code></code></pre>
+      </div>
+      <div class="export-actions">
+        <button type="button" class="primary" id="copy-btn">Copy code</button>
+        <button type="button" class="ghost" id="download-btn">Download</button>
+      </div>
+      <p class="note" id="export-note">Free preview exports Glass and PIN Pad with Levels 1–2. Pro unlocks every style, Levels 3–4, and full exports.</p>
+    </section>
+  </main>
+
+  <section class="panel matrix" aria-labelledby="mx-h">
+    <h2 id="mx-h">Styles &amp; security levels</h2>
+    <div class="matrix-grid">
+      <div>
+        <h3>5 visual styles</h3>
+        <ul id="style-list"></ul>
+      </div>
+      <div>
+        <h3>4 security levels</h3>
+        <ul id="level-list"></ul>
+      </div>
+      <div>
+        <h3>Backends &amp; pricing</h3>
+        <ul>
+          <li>Python (FastAPI) verification API with PBKDF2, HMAC session tokens, and per-IP rate limiting.</li>
+          <li>Go (<code>net/http</code>) zero-dependency verification and signed-token microservice.</li>
+          <li>PassGate Kit Pro is <strong>$4.99</strong>. The <a href="https://payhip.com/b/DQT94" target="_blank" rel="noopener noreferrer">$29.99 ClayFolks All-Access Pass</a> unlocks Pro in every ClayFolks app.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Client-side gates deter casual visitors; use Level 4 encryption or a server check for sensitive data. · Copyright (c) 2026 ClayFolks · MIT License</p>
+  </footer>
+
+  <script src="license-core.js"></script>
+  <script src="pro-gate.js"></script>
+  <script src="passgate-web.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
